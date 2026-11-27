@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container header-content">
+      <h1>Smart Task Manager</h1>
+      <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <dl class="summary" aria-label="Task summary">
+      <div><dt>Total tasks</dt><dd id="total-count">0</dd></div>
+      <div><dt>Completed</dt><dd id="completed-count">0</dd></div>
+      <div><dt>Remaining</dt><dd id="remaining-count">0</dd></div>
+    </dl>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a task</h2>
+      <form id="task-form">
+        <div>
+          <label for="task-title">Task title</label>
+          <input id="task-title" name="title" type="text" required aria-describedby="title-error">
+        </div>
+        <div>
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <button type="submit">Add Task</button>
+      </form>
+      <p id="title-error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Task list</h2>
+      <p id="storage-message" class="error" role="status"></p>
+      <p id="empty-tasks" hidden>No tasks yet. Add a task to get started.</p>
+      <ul id="task-list"></ul>
+    </section>
+    <p id="task-announcement" class="visually-hidden" role="status"></p>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <div class="task-details">
+        <span class="example">Example</span>
+        <span class="priority"></span>
+        <span class="task-status"></span>
+        <button type="button" class="edit-task">Edit</button>
+        <button type="button" class="delete-task">Delete</button>
+      </div>
+      <form class="task-editor" aria-label="Edit task" hidden>
+        <label>Title <input name="title" type="text" required></label>
+        <label>Priority
+          <select name="priority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <button type="submit">Save</button>
+        <button type="button" class="cancel-edit">Cancel</button>
+        <p class="error edit-error" role="alert"></p>
+      </form>
+    </li>
+  </template>
+</body>
+</html>
